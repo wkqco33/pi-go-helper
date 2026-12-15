@@ -41,6 +41,9 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: 'stable'
+          # The helper repo has no go.sum of its own, so the module cache restore
+          # would always fail; the fixture modules are tiny and build fast anyway.
+          cache: false
       - name: Install dependencies
         run: npm ci
       - name: Verify release

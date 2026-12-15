@@ -30,6 +30,9 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: 'stable'
+          # The helper repo has no go.sum of its own, so the module cache restore
+          # would always fail; the fixture modules are tiny and build fast anyway.
+          cache: false
       - name: Check (tests, types, format, docs, package contents)
         run: npm run check
       - name: Capture the package manifest
@@ -82,6 +85,9 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: 'stable'
+          # The helper repo has no go.sum of its own, so the module cache restore
+          # would always fail; the fixture modules are tiny and build fast anyway.
+          cache: false
       # These carry the reason the helper exists: one keeps the shared envelope
       # whole at the tool boundary, the other keeps the measured false green
       # (zero tests, uncovered packages, skipped runs) detectable.

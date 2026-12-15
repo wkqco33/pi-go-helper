@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Fixed
 
 - 읽기 전용 검사가 의존성을 내려받거나 작업 트리를 바꿀 수 있던 문제를 고쳤습니다: `go version`, `go env -json`, `go list`, `go mod tidy -diff`가 이제 `GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOFLAGS=-mod=readonly`(`GO_INSPECT_ENV`)로 실행되어 툴체인·모듈 다운로드와 `go.mod`/`go.sum`/`go.work.sum` 쓰기를 원천 차단합니다. 로컬 모듈 캐시에 없는 의존성 때문에 목록화가 실패하면 다운로드하지 않고 `DEPENDENCY_NOT_CACHED` 구조화 진단을 반환합니다. 이 거래(사용자의 다른 `GOFLAGS`가 검사 중 덮어씌워짐)를 README/AGENTS에 문서화했습니다.
@@ -20,8 +22,6 @@ All notable changes are documented here. The format follows
 
 - `src/go/metadata.ts`를 책임 단위로 분리했습니다: CLI 목록화(`metadata.ts`), 모델·manifest 파싱·진단(`model.ts`), JSON 스트림 파서(`json-stream.ts`). `metadata.ts`는 기존 공개 export를 그대로 재노출합니다.
 - `go_test`/`go_validation_bundle`의 응답 데이터에 `parseErrors`, `terminalPackages`, `missingTerminalPackages`, `unterminatedPackages`, `passingEvidence`, `allTestsSkipped`, `incomplete` 필드가 추가되었습니다. `go_validation_bundle`은 `go mod tidy -diff`를 오프라인·읽기 전용 환경으로 실행합니다.
-
-## [0.1.0] - 2026-12-15
 
 ### Added
 
