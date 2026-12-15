@@ -1,0 +1,68 @@
+{
+  "name": "pi-go-helper",
+  "version": "0.1.0",
+  "description": "Go development tools for the pi coding agent",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "go",
+    "golang"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wkqco33/pi-go-helper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wkqco33/pi-go-helper/issues"
+  },
+  "homepage": "https://github.com/wkqco33/pi-go-helper#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "extensions",
+    "src",
+    "skills",
+    "docs/tools.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:coverage": "tsx --test --experimental-test-coverage test/*.test.ts",
+    "docs": "tsx scripts/generate-tools-doc.ts",
+    "docs:check": "tsx scripts/check-docs.ts",
+    "format": "prettier --write \"extensions/**/*.ts\" \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.ts\"",
+    "format:check": "prettier --check \"extensions/**/*.ts\" \"src/**/*.ts\" \"test/**/*.ts\" \"scripts/**/*.ts\"",
+    "pack-check": "node scripts/verify-pack.mjs",
+    "check": "npm test && npm run typecheck && npm run format:check && npm run docs:check && npm run pack-check"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "dependencies": {
+    "pi-helper-core": "^0.2.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.2",
+    "prettier": "^3.9.8",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2"
+  }
+}
